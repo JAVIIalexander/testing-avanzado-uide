@@ -1,0 +1,13 @@
+[System]
+Name: AndesShop-Checkout
+[Parameter]
+Navegador (enum) : Chrome, Firefox, Edge, Safari, Opera
+SistemaOperativo (enum) : Windows11, Windows10, macOS, Ubuntu, Android, iOS
+MedioPago (enum) : Visa, Mastercard, PayPal, Transferencia, ContraEntrega
+TipoUsuario (enum) : Invitado, Registrado, Premium
+Entrega (enum) : Normal, Express, RetiroEnTienda
+Idioma (enum) : es, en
+[Constraint]
+Navegador != "Safari" || SistemaOperativo = "macOS" || SistemaOperativo = "iOS"
+TipoUsuario != "Invitado" || MedioPago != "ContraEntrega"
+Entrega != "RetiroEnTienda" || MedioPago != "ContraEntrega"

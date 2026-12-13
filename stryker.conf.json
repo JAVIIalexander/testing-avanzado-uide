@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "mutate": ["src/busquedaBinaria.js"],
+  "testRunner": "command",
+  "commandRunner": { "command": "node tools/run-suite.js" },
+  "reporters": ["clear-text", "html"],
+  "thresholds": { "high": 90, "low": 75, "break": 70 }
+}

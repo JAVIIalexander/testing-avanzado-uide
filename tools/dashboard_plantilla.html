@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero de testing avanzado — UIDE</title>
+<style>
+:root{--bg:#fafaf8;--card:#fff;--tx:#1d1d1f;--mut:#6b6b72;--bd:#dcdcd6;--ac:#7a1f45;--ac2:#d4a017;--ok:#2e7d32;--bad:#c62828;--b1:#7a1f45;--b2:#d4a017;--b3:#2b6cb0;--b4:#2e7d32}
+@media(prefers-color-scheme:dark){:root{--bg:#161618;--card:#202024;--tx:#ececee;--mut:#9a9aa3;--bd:#3a3a40;--ac:#e07aa3;--ac2:#e8bf4a;--ok:#66bb6a;--bad:#ef5350;--b1:#e07aa3;--b2:#e8bf4a;--b3:#63a4e8;--b4:#66bb6a}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{padding:16px 20px;border-bottom:1px solid var(--bd);background:var(--card)}h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--bd)}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit}nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{padding:16px;max-width:1150px;margin:auto}.sec{display:none}.sec.on{display:block}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:26px;color:var(--ac)}.kpi span{color:var(--mut);font-size:13px}h2{font-size:17px;margin:20px 0 8px}h3{font-size:14px;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:5px 7px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;cursor:pointer}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.note{color:var(--mut);font-size:12.5px}.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:6px 0}
+label{font-size:13px;color:var(--mut)}input[type=range]{width:180px}select,input[type=text]{padding:5px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);font:inherit}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--tx);font-size:11px}.ax{stroke:var(--bd)}.sc{overflow:auto;max-height:420px}
+</style></head><body>
+<header><h1>Tablero de testing avanzado</h1><p>Diseño de Pruebas, Control de Calidad y Mantenimiento · UIDE · Alexander Javier Atupaña Gualli · datos reales generados por el pipeline del repositorio</p></header>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+const D = /*DATA*/;
+const $ = (s, r = document) => r.querySelector(s), esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const f1 = (x, d = 1) => (+x).toLocaleString('es', { maximumFractionDigits: d, minimumFractionDigits: d });
+const COL = ['var(--b1)', 'var(--b2)', 'var(--b3)', 'var(--b4)'];
+function bars(items, { w = 620, h = 0, max, fmt = (v) => f1(v), unit = '' } = {}) {
+  h = h || (items.length > 6 ? 300 : 220); const m = max || Math.max(...items.map((i) => i.v)) * 1.1 || 1, bw = (w - 60) / items.length;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img">` + [0, .25, .5, .75, 1].map((t) => `<line class="ax" x1="50" x2="${w - 5}" y1="${h - 40 - t * (h - 70)}" y2="${h - 40 - t * (h - 70)}"/><text x="46" y="${h - 36 - t * (h - 70)}" text-anchor="end">${f1(m * t, m < 2 ? 2 : 0)}</text>`).join('')
+    + items.map((it, i) => { const bh = (it.v / m) * (h - 70), x = 55 + i * bw; return `<rect x="${x + 4}" y="${h - 40 - bh}" width="${bw - 10}" height="${bh}" fill="${it.c || COL[i % 4]}" rx="3"><title>${esc(it.l)}: ${fmt(it.v)}${unit}</title></rect><text x="${x + bw / 2}" y="${h - 42 - bh}" text-anchor="middle">${fmt(it.v)}</text>${items.length > 6 ? `<text transform="translate(${x + bw / 2 + 4},${h - 30}) rotate(-32)" text-anchor="end">${esc(it.l.length > 24 ? it.l.slice(0, 23) + '…' : it.l)}</text>` : `<text x="${x + bw / 2}" y="${h - 24}" text-anchor="middle">${esc(it.l.length > 22 ? it.l.slice(0, 21) + '…' : it.l)}</text>`}`; }).join('') + '</svg>';
+}
+function lineas(series, xs, { w = 620, h = 240, xl = '', yl = '' } = {}) {
+  const ymax = Math.max(...series.flatMap((s) => s.y)) * 1.1 || 1, xmax = Math.max(...xs), X = (x) => 50 + (x / xmax) * (w - 65), Y = (y) => h - 40 - (y / ymax) * (h - 70);
+  return `<svg viewBox="0 0 ${w} ${h}">` + [0, .25, .5, .75, 1].map((t) => `<line class="ax" x1="50" x2="${w - 10}" y1="${Y(ymax * t)}" y2="${Y(ymax * t)}"/><text x="46" y="${Y(ymax * t) + 4}" text-anchor="end">${f1(ymax * t, ymax < 5 ? 1 : 0)}</text>`).join('')
+    + series.map((s, k) => `<polyline fill="none" stroke="${COL[k]}" stroke-width="2" ${s.dash ? 'stroke-dasharray="5 4"' : ''} points="${xs.map((x, i) => X(x) + ',' + Y(s.y[i])).join(' ')}"/>`).join('')
+    + `<text x="${w / 2}" y="${h - 6}" text-anchor="middle">${xl}</text><text x="12" y="14">${yl}</text>`
+    + series.map((s, k) => `<g transform="translate(${60 + k * 215},${h - 26})"><rect width="14" height="3" y="-6" fill="${COL[k]}"/><text x="19" y="-2">${esc(s.n)}</text></g>`).join('') + '</svg>';
+}
+function dispersion(pts, { w = 620, h = 260, reg } = {}) {
+  const X = (x) => 50 + x / 100 * (w - 65), Y = (y) => h - 40 - y / 100 * (h - 70);
+  return `<svg viewBox="0 0 ${w} ${h}">` + [0, 25, 50, 75, 100].map((t) => `<line class="ax" x1="50" x2="${w - 10}" y1="${Y(t)}" y2="${Y(t)}"/><text x="46" y="${Y(t) + 4}" text-anchor="end">${t}</text><text x="${X(t)}" y="${h - 24}" text-anchor="middle">${t}</text>`).join('')
+    + pts.map((p) => `<circle cx="${X(p.x) + (p.j || 0)}" cy="${Y(p.y) + (p.k || 0)}" r="3.5" fill="var(--b1)" opacity=".35"/>`).join('')
+    + (reg ? `<line x1="${X(0)}" y1="${Y(Math.min(100, reg.intercepto))}" x2="${X(100)}" y2="${Y(Math.min(100, reg.intercepto + 100 * reg.pendiente))}" stroke="var(--b2)" stroke-width="2.5"/>` : '')
+    + `<text x="${w / 2}" y="${h - 6}" text-anchor="middle">cobertura de ramas (%)</text><text x="12" y="14">mutantes detectados (%)</text></svg>`;
+}
+const secciones = {};
+// ---------------- Resumen
+secciones['Resumen'] = () => {
+  const P = D.pipeline, M = D.mutacion, C = D.combinatorio, R = D.confiabilidad, full = M.puntajes.find((p) => p.conjunto.startsWith('Batería'));
+  return `<div class="grid">
+  <div class="card kpi"><b>${M.pruebas.length}</b><span>pruebas automáticas (unitarias, propiedad, contrato, integración, generadas)</span></div>
+  <div class="card kpi"><b>${full.ramas}%</b><span>cobertura de ramas · ${full.lineas}% sentencias</span></div>
+  <div class="card kpi"><b>${full.puntaje}%</b><span>puntaje de mutación (${full.mutantesMuertos}/${full.mutantesTotales} no equivalentes)</span></div>
+  <div class="card kpi"><b>${C.pairwise.casos}</b><span>casos pairwise vs ${C.pairwise.combinacionesValidas} combinaciones válidas</span></div>
+  <div class="card kpi"><b>${f1(R.confiabilidadSistema * 100, 1)}%</b><span>confiabilidad integrada del sistema (horizonte de 500 ejecuciones)</span></div></div>
+  <h2>Pipeline integral</h2><div class="card"><table><tr><th>Etapa</th><th>Estado</th><th>Compuerta / detalle</th><th>ms</th></tr>${P.etapas.map((e) => `<tr><td>${esc(e.etapa)}</td><td class="${e.ok ? 'ok' : 'bad'}">${e.ok ? 'APROBADA' : 'FALLÓ'}</td><td>${esc(e.detalle)}</td><td>${e.ms}</td></tr>`).join('')}</table>
+  <p class="note">Ejecutado el ${new Date(P.fecha).toLocaleString('es')} · estado global: <b class="${P.ok ? 'ok' : 'bad'}">${P.ok ? 'APROBADO' : 'CON FALLOS'}</b></p></div>`;
+};
+// ---------------- Pruebas y mutación
+secciones['Mutación y cobertura'] = () => {
+  const M = D.mutacion, pts = M.puntos.map((p, i) => ({ x: p.ramas, y: p.defectos, j: ((i * 37) % 11) - 5, k: ((i * 53) % 11) - 5 })), c = M.correlacion;
+  return `<h2>Puntaje de mutación por conjunto de pruebas</h2><div class="card">${bars(M.puntajes.map((p) => ({ l: p.conjunto.replace('Batería completa (+73 generadas)', 'Completa').replace('Conjunto inicial (4 pruebas)', 'Inicial (4)'), v: p.puntaje })), { max: 100 })}
+  <table><tr><th>Conjunto</th><th>Pruebas</th><th>Sentencias %</th><th>Ramas %</th><th>Mutantes muertos</th><th>Puntaje</th></tr>${M.puntajes.map((p) => `<tr><td>${esc(p.conjunto)}</td><td>${p.pruebas}</td><td>${p.lineas}</td><td>${p.ramas}</td><td>${p.mutantesMuertos}/${p.mutantesTotales}</td><td>${p.puntaje}%</td></tr>`).join('')}</table></div>
+  <h2>Relación entre cobertura y defectos detectados</h2><div class="card">${dispersion(pts, { reg: c.regresion })}
+  <p>Pearson r = <b>${f1(c.pearsonRamas.r, 3)}</b> (p &lt; 0,001, n = ${c.n}) · Spearman ρ = <b>${f1(c.spearmanRamas.r, 3)}</b> · R² = ${f1(c.regresion.r2, 3)} · pendiente = ${f1(c.regresion.pendiente, 2)} puntos de defectos por punto de cobertura.</p>
+  <p class="note">Cada punto es un subconjunto aleatorio de pruebas (semilla fija). La correlación es positiva y fuerte, pero se aplana al llegar a 100 % de ramas: cobertura completa no implica detectar todo (véase el conjunto «Solo property-based»).</p></div>
+  <h2>Mutantes generados</h2><div class="card sc"><table><tr><th>ID</th><th>Operador</th><th>Línea</th><th>Descripción</th><th>Equivalente</th></tr>${M.mutantes.map((m) => `<tr><td>${m.id}</td><td>${m.operador}</td><td>${m.linea}</td><td>${esc(m.descripcion)}</td><td>${m.equivalente ? 'probable' : 'no'}</td></tr>`).join('')}</table></div>`;
+};
+// ---------------- Métricas
+secciones['Métricas'] = () => {
+  const K = D.metricas;
+  return `<h2>Complejidad ciclomática por módulo</h2><div class="card">${bars(Object.entries(K.ccPorModulo).map(([l, v]) => ({ l, v })), { fmt: (v) => f1(v, 0), h: 180 })}</div>
+  <h2>Complejidad y tiempo por tipo de prueba</h2><div class="card"><table><tr><th>Tipo</th><th>Pruebas</th><th>CC media</th><th>CC máx.</th><th>Tiempo medio (ms)</th><th>p95 (ms)</th></tr>${K.resumenTipo.map((t) => `<tr><td>${t.tipo}</td><td>${t.pruebas}</td><td>${f1(t.ccMedia, 2)}</td><td>${t.ccMax}</td><td>${f1(t.tiempoMedioMs, 4)}</td><td>${f1(t.tiempoP95Ms, 4)}</td></tr>`).join('')}</table></div>
+  <h2>Detección de pruebas inestables (${K.K} corridas)</h2><div class="card"><table><tr><th>Prueba</th><th>Tasa de éxito</th></tr>${K.inestables.map((t) => `<tr><td>${esc(t.id)}</td><td class="bad">${f1(t.tasaExito * 100, 1)}%</td></tr>`).join('')}</table>
+  <p class="note">Las dos pruebas inestables pertenecen a una demostración simulada (estado compartido y azar con semilla). Índice de inestabilidad sobre todas las pruebas ejecutadas: ${f1(K.indiceInestabilidad * 100, 2)}%. En la batería real no hay inestables.</p></div>
+  <h2>Análisis de tiempo de ejecución</h2><div class="card"><p>Tiempo total de la batería: media <b>${f1(K.tiempoTotal.mediaMs, 2)} ms</b> (sd ${f1(K.tiempoTotal.sdMs, 2)}). Límite atípico (Q3 + 1,5·IQR): ${f1(K.limiteIQR, 3)} ms por prueba.</p>
+  <table><tr><th>Pruebas atípicas (lentas)</th><th>Media (ms)</th></tr>${K.atipicas.map((a) => `<tr><td>${esc(a.id)}</td><td>${f1(a.mediaMs, 3)}</td></tr>`).join('')}</table>
+  <p class="note">Spearman entre complejidad de la prueba y su tiempo: ρ = ${f1(K.ccVsTiempo.r, 3)} (p = ${K.ccVsTiempo.p.toExponential(1)}). Las pruebas más lentas no son las más complejas, sino las que procesan más datos (arreglo de 100 000 elementos, 300 corridas por propiedad).</p></div>`;
+};
+// ---------------- Combinatorio
+secciones['Combinatorio y riesgo'] = () => {
+  const C = D.combinatorio, ord = C.ordenes;
+  const nombres = Object.keys(ord), it = nombres.map((n, i) => ({ l: n.split(' (')[0], v: (ord[n][0].apfd + ord[n][1].apfd) / 2 }));
+  return `<div class="grid"><div class="card kpi"><b>${C.pairwise.exhaustivo}</b><span>combinaciones exhaustivas</span></div><div class="card kpi"><b>${C.pairwise.combinacionesValidas}</b><span>válidas (con restricciones)</span></div><div class="card kpi"><b>${C.pairwise.casos}</b><span>casos pairwise · ${C.pairwise.paresCubiertos}/${C.pairwise.paresRequeridos} pares</span></div><div class="card kpi"><b>${C.historial.ejecuciones}</b><span>ejecuciones históricas (v1–v4), tasa de fallo ${f1(C.historial.tasaFallo * 100, 1)}%</span></div></div>
+  <h2>APFD de cada estrategia de priorización (promedio de v5 y v6)</h2><div class="card">${bars(it, { max: 1, fmt: (v) => f1(v, 3) })}<p class="note">APFD: porcentaje promedio de defectos detectados; 1 es lo ideal. Las versiones v5 y v6 no se usaron para entrenar el modelo.</p>
+  <table><tr><th>Estrategia</th><th>APFD v5</th><th>APFD v6</th></tr>${nombres.map((n) => `<tr><td>${esc(n)}</td><td>${f1(ord[n][0].apfd, 3)}</td><td>${f1(ord[n][1].apfd, 3)}</td></tr>`).join('')}</table></div>
+  <h2>Calidad del modelo predictivo (regresión logística)</h2><div class="card"><table><tr><th>Versión</th><th>Casos</th><th>Fallan</th><th>AUC modelo</th><th>AUC riesgo heurístico</th></tr>${C.resultados.map((r) => `<tr><td>${r.version}</td><td>${r.casos}</td><td>${r.fallan}</td><td>${f1(r.aucModelo, 3)}</td><td>${f1(r.aucRiesgo, 3)}</td></tr>`).join('')}</table>
+  <p>Rasgos con mayor peso aprendido: ${C.topRasgos.slice(0, 5).map((t) => `<code>${esc(t.rasgo)}</code> (${f1(t.peso, 2)})`).join(' · ')}</p></div>
+  <h2>Defectos sembrados y pairwise</h2><div class="card"><table><tr><th>Defecto</th><th>Interacción</th><th>¿Lo activa el conjunto pairwise?</th></tr>${Object.entries(C.detPorFallo).map(([f, d]) => `<tr><td>${f}</td><td>${d.orden} factores</td><td class="${d.activadoPorPairwise ? 'ok' : 'bad'}">${d.activadoPorPairwise ? 'sí' : 'no'}</td></tr>`).join('')}</table><p class="note">Los defectos de 3 factores (F6, F7) escapan al pairwise: justifica pasar a 3-way para las combinaciones de mayor riesgo.</p></div>
+  <h2>Casos priorizados por riesgo</h2><div class="card"><div class="row"><label>Riesgo mínimo <input id="rmin" type="range" min="0" max="100" value="0"> <b id="rv">0,00</b></label></div><div class="sc" id="tcasos"></div></div>`;
+};
+function ligarCasos() {
+  const C = D.combinatorio, pesos = { Navegador: { Chrome: .3, Firefox: .4, Edge: .5, Safari: .7, Opera: .5 }, 'Sistema operativo': { 'Windows 11': .3, 'Windows 10': .4, macOS: .4, Ubuntu: .3, Android: .6, iOS: .6 }, 'Medio de pago': { Visa: .3, Mastercard: .3, PayPal: .5, Transferencia: .7, 'Contra entrega': .8 }, 'Tipo de usuario': { Invitado: .6, Registrado: .3, Premium: .5 }, 'Modalidad de entrega': { Normal: .3, Express: .6, 'Retiro en tienda': .5 }, Idioma: { es: .3, en: .4 } };
+  const riesgo = (c) => Object.keys(pesos).reduce((a, k) => a + pesos[k][c[k]], 0) / 6, casos = C.casos.map((c, i) => ({ ...c, id: 'PW-' + String(i + 1).padStart(2, '0'), r: riesgo(c) })).sort((a, b) => b.r - a.r);
+  const pintar = () => { const m = $('#rmin').value / 100; $('#rv').textContent = f1(m, 2); $('#tcasos').innerHTML = '<table><tr><th>ID</th><th>Riesgo</th><th>Navegador</th><th>SO</th><th>Pago</th><th>Usuario</th><th>Entrega</th><th>Idioma</th></tr>' + casos.filter((c) => c.r >= m).map((c) => `<tr><td>${c.id}</td><td>${f1(c.r, 2)}</td><td>${c.Navegador}</td><td>${c['Sistema operativo']}</td><td>${c['Medio de pago']}</td><td>${c['Tipo de usuario']}</td><td>${c['Modalidad de entrega']}</td><td>${c.Idioma}</td></tr>`).join('') + '</table>'; };
+  $('#rmin').oninput = pintar; pintar();
+}
+// ---------------- Confiabilidad
+secciones['Confiabilidad'] = () => `<h2>Modelo predictivo por módulo</h2><div class="card"><div class="row"><label>Módulo <select id="mod">${D.confiabilidad.modulos.map((m, i) => `<option value="${i}">${m.modulo}</option>`).join('')}</select></label><label>Horizonte <input id="hor" type="range" min="50" max="2000" step="50" value="500"> <b id="hv">500</b></label></div><div id="cm"></div></div>
+<div class="card" style="margin-top:12px"><h3>Integración por módulo</h3><table><tr><th>Módulo</th><th>CC</th><th>Observados</th><th>a (GO)</th><th>a a priori (complejidad)</th><th>a ajustado</th><th>Remanentes</th><th>R(H=500)</th><th>Peso GO / MO (Akaike)</th></tr>${D.confiabilidad.modulos.map((m) => `<tr><td>${m.modulo}</td><td>${m.complejidad}</td><td>${f1(m.observados, 2)}</td><td>${f1(m.aGO, 2)}</td><td>${m.aPriorComplejidad == null ? '—' : f1(m.aPriorComplejidad, 2)}</td><td>${f1(m.aAjustado, 2)}</td><td>${f1(m.defectosRemanentes, 2)}</td><td>${f1(m.confiabilidadHorizonte, 4)}</td><td>${f1(m.ajustes[0].pesoAkaike, 2)} / ${f1(m.ajustes[1].pesoAkaike, 2)}</td></tr>`).join('')}</table><p class="note">Confiabilidad del sistema (serie ponderada por patrón de uso): <b>${f1(D.confiabilidad.confiabilidadSistema * 100, 2)}%</b>. Los defectos son sembrados: el modelo se valida contra un total conocido, no contra campo.</p></div>`;
+function ligarConf() {
+  const go = (t, [a, b]) => a * (1 - Math.exp(-b * t)), mo = (t, [l, th]) => Math.log(1 + l * th * t) / th;
+  const pintar = () => { const m = D.confiabilidad.modulos[$('#mod').value], H = +$('#hor').value; $('#hv').textContent = H; const T = m.curva.t[m.curva.t.length - 1], pg = m.ajustes[0].parametros, pm = m.ajustes[1].parametros;
+    const dGO = go(T + H, pg) - go(T, pg), dMO = mo(T + H, pm) - mo(T, pm), w = m.ajustes.map((a) => a.pesoAkaike), dE = w[0] * dGO + w[1] * dMO;
+    $('#cm').innerHTML = lineas([{ n: 'Observado (media de campañas)', y: m.curva.y }, { n: 'Goel-Okumoto', y: m.curva.ajusteGO, dash: 1 }, { n: 'Musa-Okumoto', y: m.curva.ajusteMO, dash: 1 }], m.curva.t, { xl: m.unidad + ' acumuladas', yl: 'defectos acumulados' })
+      + `<p>Fallos esperados en las próximas <b>${H}</b> ${m.unidad}: <b>${f1(dE, 3)}</b> (GO ${f1(dGO, 3)} · MO ${f1(dMO, 3)}) → confiabilidad R = e<sup>−Δμ</sup> = <b>${f1(Math.exp(-dE), 4)}</b>.</p>`; };
+  $('#mod').onchange = pintar; $('#hor').oninput = pintar; pintar();
+}
+// ---------------- Comparativa
+secciones['Codeless vs Tradicional'] = () => {
+  const V = D.comparativa, n = Object.keys(V.enfoques);
+  return `<h2>Medidas obtenidas de los tres enfoques</h2><div class="card"><table><tr><th>Enfoque</th><th>Pruebas</th><th>Tokens de autoría</th><th>Defectos</th><th>CR1: rotas / edición</th><th>CR2: rotas / edición</th><th>ms por prueba</th></tr>${n.map((k) => { const o = V.enfoques[k]; return `<tr><td>${esc(k)}</td><td>${o.pruebas}</td><td>${o.tokensAutoria + o.tokensInfra}</td><td>${o.nDefectos}/7</td><td>${o.CR1.rotas} / ${o.CR1.puntosEdicion}</td><td>${o.CR2.rotas} / ${o.CR2.puntosEdicion}</td><td>${f1(o.tiemposMsPorPrueba.reduce((a, b) => a + b, 0) / o.tiemposMsPorPrueba.length, 5)}</td></tr>`; }).join('')}</table>
+  <p class="note">CR1: la tarifa Express cambia de 7 a 8. CR2: el campo «Medio de pago» pasa a llamarse «Método de pago». «Rotas» = pruebas que fallan tras el cambio; «edición» = puntos que hay que modificar. Son proxies construidos en este repositorio, no las herramientas comerciales.</p></div>
+  <h2>Análisis estadístico del tiempo de ejecución (30 corridas por enfoque)</h2><div class="card"><p>ANOVA: F(${V.tiempos.anova.dfb}, ${V.tiempos.anova.dfw}) = <b>${f1(V.tiempos.anova.F, 2)}</b>, p = <b>${f1(V.tiempos.anova.p, 4)}</b>, η² = ${f1(V.tiempos.anova.eta2, 3)} · Levene/Brown-Forsythe (igualdad de varianzas): p = ${f1(V.tiempos.levene.p, 3)}.</p><table><tr><th>Comparación (Welch)</th><th>t</th><th>p</th><th>d de Cohen</th></tr>${V.tiempos.welch.map((w) => `<tr><td>${esc(w.a)} vs ${esc(w.b)}</td><td>${f1(w.t, 2)}</td><td>${f1(w.p, 3)}</td><td>${f1(w.d, 2)}</td></tr>`).join('')}</table></div>
+  <h2>Explorador de ROI a 6 meses</h2><div class="card"><div class="row"><label>Tarifa QA (USD/h) <input id="r1" type="range" min="10" max="40" value="20"> <b id="v1"></b></label><label>Licencia codeless (USD/mes) <input id="r2" type="range" min="0" max="600" step="25" value="200"> <b id="v2"></b></label><label>Cambios en 6 meses <input id="r3" type="range" min="1" max="20" value="7"> <b id="v3"></b></label><label>Valor por defecto (USD) <input id="r4" type="range" min="40" max="600" step="10" value="200"> <b id="v4"></b></label></div><div id="roi"></div>
+  <p class="note">Modelo: beneficio = defectos detectados × valor × factor de regresión; costo = (autoría + mantenimiento) × tarifa + licencia. Los minutos por token y por edición son supuestos del modelo (ver informe). Resultado de la simulación Monte Carlo (5 000 muestras): probabilidad de ROI positivo — ${n.map((k) => `${esc(k.split(' (')[0])}: ${f1(V.roi[k].probPositivo * 100, 1)}%`).join(' · ')}.</p></div>
+  <h2>Sensibilidad (correlación de Spearman con el beneficio neto)</h2><div class="card"><table><tr><th>Parámetro</th><th>Codeless</th><th>Híbrido</th></tr>${V.sensibilidad.map((s) => `<tr><td>${s.parametro}</td><td>${f1(s.spearmanROICodeless, 2)}</td><td>${f1(s.spearmanROIHibrido, 2)}</td></tr>`).join('')}</table></div>`;
+};
+function ligarRoi() {
+  const V = D.comparativa, n = Object.keys(V.enfoques), mpt = { 0: 0.008, 1: 0.02, 2: 0.02 };
+  const pintar = () => { const t = +$('#r1').value, lic = +$('#r2').value, cam = +$('#r3').value, val = +$('#r4').value; [1, 2, 3, 4].forEach((i) => { $('#v' + i).textContent = $('#r' + i).value; });
+    const items = n.map((k, i) => { const o = V.enfoques[k], aut = (o.tokensAutoria + o.tokensInfra) * mpt[i] / 60, mant = cam * (o.CR1.puntosEdicion + o.CR2.puntosEdicion) / 2 * 12 / 60, costo = (aut + mant) * t + (i === 0 ? lic * 6 : 0), ben = o.nDefectos * val * (1 + Math.log2(1 + 1)); return { l: k.split(' (')[0], v: ben - costo }; });
+    $('#roi').innerHTML = bars(items, { fmt: (v) => '$' + f1(v, 0), h: 200 }); };
+  ['r1', 'r2', 'r3', 'r4'].forEach((i) => { $('#' + i).oninput = pintar; }); pintar();
+}
+const orden = Object.keys(secciones), nav = $('#nav'), main = $('#main');
+orden.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => ir(i); nav.append(b); const s = document.createElement('section'); s.className = 'sec'; s.id = 's' + i; main.append(s); });
+const ligas = { 'Combinatorio y riesgo': ligarCasos, 'Confiabilidad': ligarConf, 'Codeless vs Tradicional': ligarRoi }; const hechos = {};
+function ir(i) { [...nav.children].forEach((b, k) => b.classList.toggle('on', k === i)); document.querySelectorAll('.sec').forEach((s, k) => s.classList.toggle('on', k === i)); const t = orden[i]; if (!hechos[i]) { $('#s' + i).innerHTML = secciones[t](); if (ligas[t]) ligas[t](); hechos[i] = 1; } location.hash = 's' + i; }
+ir(Math.max(0, +(location.hash.replace('#s', '')) || 0));
+</script></body></html>

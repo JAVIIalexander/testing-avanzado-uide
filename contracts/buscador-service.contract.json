@@ -1,0 +1,11 @@
+{
+  "consumidor": "buscador-service",
+  "proveedor": "busquedaBinaria",
+  "interacciones": [
+    { "descripcion": "encuentra un valor presente", "metodo": "busquedaBinaria", "solicitud": [[1,3,5,7,9], 7], "respuesta": { "tipo": "number", "valor": 3 } },
+    { "descripcion": "devuelve -1 si el valor no existe", "metodo": "busquedaBinaria", "solicitud": [[1,3,5,7,9], 4], "respuesta": { "tipo": "number", "valor": -1 } },
+    { "descripcion": "arreglo vacío devuelve -1", "metodo": "busquedaBinaria", "solicitud": [[], 1], "respuesta": { "tipo": "number", "valor": -1 } },
+    { "descripcion": "el resultado nunca es menor que -1", "metodo": "busquedaBinaria", "solicitud": [[10,20,30], 99], "respuesta": { "tipo": "number", "min": -1 } },
+    { "descripcion": "parámetro no arreglo lanza TypeError", "metodo": "busquedaBinaria", "solicitud": ["hola", 1], "respuesta": { "lanza": "TypeError" } }
+  ]
+}

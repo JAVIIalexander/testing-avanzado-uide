@@ -1,0 +1,54 @@
+{
+ "fecha": "2026-12-10T12:54:21.552Z",
+ "ok": true,
+ "etapas": [
+  {
+   "etapa": "1. Análisis estático (TypeScript checkJs; equivalente a una puerta SonarQube)",
+   "ok": true,
+   "detalle": "ejecución correcta",
+   "ms": 833
+  },
+  {
+   "etapa": "2. Pruebas unitarias, propiedades, contratos, integración y generadas",
+   "ok": true,
+   "detalle": "102 pruebas aprobadas",
+   "ms": 68
+  },
+  {
+   "etapa": "3. Cobertura y pruebas de mutación",
+   "ok": true,
+   "detalle": "ramas 100 % (mín. 100) · puntaje de mutación 100 % (mín. 90)",
+   "ms": 870
+  },
+  {
+   "etapa": "4. Pruebas combinatorias, priorización y predicción",
+   "ok": true,
+   "detalle": "33 casos cubren 228/228 pares",
+   "ms": 4936
+  },
+  {
+   "etapa": "5. Métricas avanzadas (CC, inestabilidad, tiempos)",
+   "ok": true,
+   "detalle": "0 pruebas inestables en la batería real (2 simuladas detectadas)",
+   "ms": 685
+  },
+  {
+   "etapa": "6. Modelo de confiabilidad por módulo",
+   "ok": true,
+   "detalle": "confiabilidad del sistema 91.78 % (mín. 90 %)",
+   "ms": 2529
+  },
+  {
+   "etapa": "7. Estudio comparativo Codeless / Tradicional / Híbrido",
+   "ok": true,
+   "detalle": "ejecución correcta",
+   "ms": 547
+  },
+  {
+   "etapa": "8. Generación del tablero interactivo",
+   "ok": true,
+   "detalle": "ejecución correcta",
+   "ms": 44
+  }
+ ]
+}

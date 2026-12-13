@@ -1,0 +1,15 @@
+{
+  "name": "testing-avanzado-uide",
+  "version": "1.0.0",
+  "description": "Expansión y síntesis de testing avanzado: mini-framework híbrido, property-based, mutación, contratos, métricas, pruebas combinatorias y confiabilidad",
+  "scripts": {
+    "test": "node tools/run-suite.js",
+    "mutacion": "node tools/mutation.js",
+    "metricas": "node tools/metricas.js",
+    "combinatorio": "node tools/combinatorio.js",
+    "confiabilidad": "node tools/confiabilidad.js",
+    "comparativa": "node tools/comparativa.js",
+    "pipeline": "node tools/pipeline.js"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,1261 @@
+{
+ "K": 30,
+ "pruebas": 105,
+ "ccPorModulo": {
+  "busquedaBinaria": 5,
+  "buscador-service": 2,
+  "checkout": 32
+ },
+ "resumenTipo": [
+  {
+   "tipo": "contrato",
+   "pruebas": 4,
+   "ccMedia": 1.25,
+   "ccMax": 2,
+   "tiempoMedioMs": 0.03796333333333333,
+   "tiempoP95Ms": 0.0915152499999999
+  },
+  {
+   "tipo": "propiedad",
+   "pruebas": 7,
+   "ccMedia": 1.8571428571428572,
+   "ccMax": 3,
+   "tiempoMedioMs": 1.9201657142857143,
+   "tiempoP95Ms": 4.568469999999995
+  },
+  {
+   "tipo": "unitaria",
+   "pruebas": 14,
+   "ccMedia": 1,
+   "ccMax": 1,
+   "tiempoMedioMs": 0.3621042857142857,
+   "tiempoP95Ms": 2.5563429999999974
+  },
+  {
+   "tipo": "integracion",
+   "pruebas": 4,
+   "ccMedia": 1,
+   "ccMax": 1,
+   "tiempoMedioMs": 0.022044166666666667,
+   "tiempoP95Ms": 0.13472449999999972
+  },
+  {
+   "tipo": "generada",
+   "pruebas": 73,
+   "ccMedia": 3.712328767123288,
+   "ccMax": 4,
+   "tiempoMedioMs": 0.009419360730593608,
+   "tiempoP95Ms": 0.020796999999999895
+  },
+  {
+   "tipo": "demo",
+   "pruebas": 3,
+   "ccMedia": 1,
+   "ccMax": 1,
+   "tiempoMedioMs": 0.005511111111111112,
+   "tiempoP95Ms": 0.01763849999999999
+  }
+ ],
+ "inestables": [
+  {
+   "id": "DEMO pruebas inestables (simuladas) :: inestable por estado compartido: falla en cada 5.ª ejecución",
+   "tasaExito": 0.8
+  },
+  {
+   "id": "DEMO pruebas inestables (simuladas) :: inestable por azar: falla ~20 % de las veces (PRNG con semilla)",
+   "tasaExito": 0.7333333333333333
+  }
+ ],
+ "indiceInestabilidad": 0.01904761904761905,
+ "tiempoTotal": {
+  "mediaMs": 19.45479666666667,
+  "sdMs": 5.604800075211601,
+  "minMs": 15.896599999999998,
+  "maxMs": 44.711700000000015
+ },
+ "atipicas": [
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: arreglo grande (100 000)",
+   "mediaMs": 4.980203333333334
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P6: funciona igual con cadenas ordenadas",
+   "mediaMs": 3.1987533333333333
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P1: si devuelve i ≥ 0 entonces arreglo[i] === objetivo",
+   "mediaMs": 2.07709
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P4: no modifica el arreglo de entrada",
+   "mediaMs": 1.8683499999999997
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P3: encuentra todos los elementos presentes",
+   "mediaMs": 1.7484000000000004
+  }
+ ],
+ "limiteIQR": 0.026031666666666665,
+ "ccVsTiempo": {
+  "r": -0.28023255073212927,
+  "p": 0.003786679300597561,
+  "n": 105
+ },
+ "filas": [
+  {
+   "id": "busquedaBinaria — contract testing :: contrato del proveedor: se cumple en casos representativos",
+   "tipo": "contrato",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.04811,
+   "sd": 0.052547655546639524,
+   "p95": 0.07709499999999998,
+   "max": 0.3193
+  },
+  {
+   "id": "busquedaBinaria — contract testing :: contrato del proveedor: rechaza una precondición violada (arreglo desordenado)",
+   "tipo": "contrato",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.030059999999999996,
+   "sd": 0.04331847260656262,
+   "p95": 0.04602999999999997,
+   "max": 0.2563
+  },
+  {
+   "id": "busquedaBinaria — contract testing :: contrato dirigido por el consumidor: el proveedor cumple todas las interacciones",
+   "tipo": "contrato",
+   "cc": 2,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.06082999999999999,
+   "sd": 0.05072637313108915,
+   "p95": 0.0940599999999999,
+   "max": 0.3174
+  },
+  {
+   "id": "busquedaBinaria — contract testing :: invariante: ejecuciones repetidas no alteran los argumentos ni el resultado",
+   "tipo": "contrato",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.012853333333333331,
+   "sd": 0.010685527864692807,
+   "p95": 0.014855,
+   "max": 0.0682
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P1: si devuelve i ≥ 0 entonces arreglo[i] === objetivo",
+   "tipo": "propiedad",
+   "cc": 2,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 2.07709,
+   "sd": 2.599440665876756,
+   "p95": 3.682269999999991,
+   "max": 15.3452
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P2: devuelve -1 si y solo si el objetivo está ausente (equivale a indexOf)",
+   "tipo": "propiedad",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 1.6187899999999997,
+   "sd": 0.8222639643921719,
+   "p95": 2.7147149999999955,
+   "max": 5.411
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P3: encuentra todos los elementos presentes",
+   "tipo": "propiedad",
+   "cc": 2,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 1.7484000000000004,
+   "sd": 0.6370074990085309,
+   "p95": 2.255914999999999,
+   "max": 4.8637
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P4: no modifica el arreglo de entrada",
+   "tipo": "propiedad",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 1.8683499999999997,
+   "sd": 0.45031152875652036,
+   "p95": 2.7927149999999994,
+   "max": 3.5341
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P5: es determinista (misma entrada, misma salida)",
+   "tipo": "propiedad",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 1.4463033333333333,
+   "sd": 0.21204368691597383,
+   "p95": 1.84443,
+   "max": 2.0584
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P6: funciona igual con cadenas ordenadas",
+   "tipo": "propiedad",
+   "cc": 3,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 3.1987533333333333,
+   "sd": 0.8004390246795097,
+   "p95": 4.948269999999998,
+   "max": 5.5095
+  },
+  {
+   "id": "busquedaBinaria — property-based testing (300 corridas por propiedad) :: P7: el resultado siempre está en [-1, n-1]",
+   "tipo": "propiedad",
+   "cc": 3,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 1.4834733333333332,
+   "sd": 0.5423141295655468,
+   "p95": 2.151434999999998,
+   "max": 3.9624
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: encuentra el elemento central",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.00982666666666667,
+   "sd": 0.016273882891547922,
+   "p95": 0.009744999999999995,
+   "max": 0.0957
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: encuentra el primer elemento",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003336666666666666,
+   "sd": 0.006291399895387208,
+   "p95": 0.003794999999999997,
+   "max": 0.0365
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: encuentra el último elemento",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.002736666666666667,
+   "sd": 0.006552992647918826,
+   "p95": 0.002155,
+   "max": 0.0374
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: un elemento presente",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.002016666666666666,
+   "sd": 0.002309960939113448,
+   "p95": 0.0023549999999999995,
+   "max": 0.0141
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: dos elementos",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.002889999999999999,
+   "sd": 0.002863847183362823,
+   "p95": 0.003164999999999999,
+   "max": 0.0179
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: negativos y cero",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0018700000000000004,
+   "sd": 0.0017246988742666222,
+   "p95": 0.0023,
+   "max": 0.0108
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: menor que el mínimo → -1",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0019666666666666665,
+   "sd": 0.0020177374377792798,
+   "p95": 0.0024099999999999994,
+   "max": 0.0125
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: mayor que el máximo → -1",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0016666666666666663,
+   "sd": 0.0016938699484608758,
+   "p95": 0.002549999999999997,
+   "max": 0.0104
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: valor intermedio ausente → -1",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0014333333333333331,
+   "sd": 0.001248263161172447,
+   "p95": 0.0018099999999999993,
+   "max": 0.0079
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: arreglo vacío → -1",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0016266666666666667,
+   "sd": 0.0012102816239187484,
+   "p95": 0.0019099999999999994,
+   "max": 0.0079
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: cadenas ordenadas",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003363333333333334,
+   "sd": 0.0033485440308344125,
+   "p95": 0.006319999999999987,
+   "max": 0.02
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: arreglo grande (100 000)",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 4.980203333333334,
+   "sd": 0.9208466499624823,
+   "p95": 7.207599999999999,
+   "max": 7.6569
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: no modifica el arreglo",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.020986666666666667,
+   "sd": 0.028153345282127894,
+   "p95": 0.027465,
+   "max": 0.1683
+  },
+  {
+   "id": "busquedaBinaria — pruebas unitarias (heredadas de la Tarea 1) :: TypeError si no es arreglo",
+   "tipo": "unitaria",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.035536666666666675,
+   "sd": 0.010082572309079468,
+   "p95": 0.05182,
+   "max": 0.0755
+  },
+  {
+   "id": "buscador-service ⇄ busquedaBinaria — integración automática :: consumidor y proveedor reales cooperan: posición en base 1",
+   "tipo": "integracion",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.00849666666666667,
+   "sd": 0.014588741131985716,
+   "p95": 0.011299999999999996,
+   "max": 0.0852
+  },
+  {
+   "id": "buscador-service ⇄ busquedaBinaria — integración automática :: el consumidor invoca al proveedor exactamente una vez con los argumentos recibidos (espía personalizado)",
+   "tipo": "integracion",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.046810000000000004,
+   "sd": 0.06830295772865738,
+   "p95": 0.1503799999999997,
+   "max": 0.3614
+  },
+  {
+   "id": "buscador-service ⇄ busquedaBinaria — integración automática :: el consumidor traduce el resultado del proveedor (mock devuelve -1 y 4)",
+   "tipo": "integracion",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.014163333333333328,
+   "sd": 0.013165118052388793,
+   "p95": 0.04600999999999995,
+   "max": 0.0612
+  },
+  {
+   "id": "buscador-service ⇄ busquedaBinaria — integración automática :: el consumidor propaga el error del proveedor",
+   "tipo": "integracion",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.018706666666666667,
+   "sd": 0.010700207324234854,
+   "p95": 0.02466999999999999,
+   "max": 0.0728
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-001 válido: [] buscando 0 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.009666666666666667,
+   "sd": 0.011075799444434398,
+   "p95": 0.012704999999999998,
+   "max": 0.0675
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-002 válido: [] buscando 1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.00484,
+   "sd": 0.0033858325518202332,
+   "p95": 0.009109999999999998,
+   "max": 0.0197
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-003 válido: [] buscando -1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0036800000000000005,
+   "sd": 0.0011409010353285657,
+   "p95": 0.0057,
+   "max": 0.0069
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-004 válido: [] buscando 42 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.00348,
+   "sd": 0.0010502544847600607,
+   "p95": 0.005159999999999996,
+   "max": 0.0067
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-005 válido: [] buscando -1000 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0035366666666666667,
+   "sd": 0.001319739612074352,
+   "p95": 0.006444999999999995,
+   "max": 0.0073
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-006 válido: [] buscando 2147483648 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003356666666666667,
+   "sd": 0.0011717017783852957,
+   "p95": 0.004854999999999999,
+   "max": 0.0076
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-007 válido: [] buscando 9007199254740991 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0032433333333333333,
+   "sd": 0.0010810860865059647,
+   "p95": 0.0049749999999999985,
+   "max": 0.0073
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-008 válido: [] buscando \"\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0038699999999999997,
+   "sd": 0.002789160051539432,
+   "p95": 0.006229999999999998,
+   "max": 0.0175
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-009 válido: [] buscando \"a\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.006439999999999999,
+   "sd": 0.017908110279789526,
+   "p95": 0.0059,
+   "max": 0.1011
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-010 válido: [] buscando \"luis\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0036833333333333323,
+   "sd": 0.003844753104788603,
+   "p95": 0.0045,
+   "max": 0.0237
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-011 válido: [] buscando \"zzz\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003393333333333333,
+   "sd": 0.0014036733418337447,
+   "p95": 0.006229999999999998,
+   "max": 0.0082
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-012 válido: [] buscando \"Ñandú\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003103333333333333,
+   "sd": 0.0010736606197662192,
+   "p95": 0.005169999999999996,
+   "max": 0.0069
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-013 válido: [-1000] buscando 0 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0061266666666666665,
+   "sd": 0.005328513626825437,
+   "p95": 0.014424999999999966,
+   "max": 0.0297
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-014 válido: [-1000] buscando 1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003406666666666667,
+   "sd": 0.0010995087722387143,
+   "p95": 0.005519999999999999,
+   "max": 0.0067
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-015 válido: [-1000] buscando -1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.011596666666666668,
+   "sd": 0.04580966230959949,
+   "p95": 0.005539999999999998,
+   "max": 0.2541
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-016 válido: [-1000] buscando 42 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0035799999999999994,
+   "sd": 0.0016727841751259253,
+   "p95": 0.00725999999999999,
+   "max": 0.0091
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-017 válido: [-1000] buscando -1000 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.00398,
+   "sd": 0.0016603697137104426,
+   "p95": 0.0071649999999999995,
+   "max": 0.0097
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-018 válido: [-1000] buscando 2147483648 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0037,
+   "sd": 0.0015348817768693188,
+   "p95": 0.006969999999999996,
+   "max": 0.0089
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-019 válido: [-1000] buscando 9007199254740991 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.004283333333333333,
+   "sd": 0.004292421817281157,
+   "p95": 0.009009999999999982,
+   "max": 0.025
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-020 válido: [-1000] buscando -1000 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0035933333333333334,
+   "sd": 0.0013133094110663345,
+   "p95": 0.005809999999999999,
+   "max": 0.0083
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-021 válido: [-1000,-1] buscando 0 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.10527666666666669,
+   "sd": 0.518021761414374,
+   "p95": 0.1097349999999995,
+   "max": 2.8421
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-022 válido: [-1000,-1] buscando 1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0035233333333333327,
+   "sd": 0.0011970317696165227,
+   "p95": 0.0056099999999999995,
+   "max": 0.0068
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-023 válido: [-1000,-1] buscando -1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003406666666666667,
+   "sd": 0.0009482955065885805,
+   "p95": 0.005039999999999998,
+   "max": 0.0063
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-024 válido: [-1000,-1] buscando 42 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0033866666666666654,
+   "sd": 0.001032817817273773,
+   "p95": 0.005809999999999999,
+   "max": 0.0061
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-025 válido: [-1000,-1] buscando -1000 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0033033333333333326,
+   "sd": 0.0009338401743683809,
+   "p95": 0.005004999999999997,
+   "max": 0.0062
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-026 válido: [-1000,-1] buscando 2147483648 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0039033333333333333,
+   "sd": 0.0020024955694700366,
+   "p95": 0.007794999999999992,
+   "max": 0.0115
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-027 válido: [-1000,-1] buscando 9007199254740991 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.018030000000000004,
+   "sd": 0.08094840907043499,
+   "p95": 0.005519999999999999,
+   "max": 0.4466
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-028 válido: [-1000,-1] buscando -1000 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003386666666666667,
+   "sd": 0.0010261186774588433,
+   "p95": 0.005574999999999998,
+   "max": 0.0066
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-029 válido: [-1000,-1] buscando -1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0034699999999999987,
+   "sd": 0.000859891733361502,
+   "p95": 0.005364999999999999,
+   "max": 0.0058
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-030 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando 0 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.01872,
+   "sd": 0.06587512952287208,
+   "p95": 0.023994999999999926,
+   "max": 0.3662
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-031 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando 1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.00588,
+   "sd": 0.008573270409665225,
+   "p95": 0.007729999999999998,
+   "max": 0.0507
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-032 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando -1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.004766666666666666,
+   "sd": 0.003603574215475073,
+   "p95": 0.006709999999999999,
+   "max": 0.0228
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-033 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando 42 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.00514,
+   "sd": 0.0039266200258729145,
+   "p95": 0.011719999999999977,
+   "max": 0.0218
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-034 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando -1000 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.004840000000000001,
+   "sd": 0.002729986737368315,
+   "p95": 0.009719999999999987,
+   "max": 0.0158
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-035 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando 2147483648 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.004653333333333332,
+   "sd": 0.0014291867312019371,
+   "p95": 0.006984999999999998,
+   "max": 0.0085
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-036 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando 9007199254740991 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.00421,
+   "sd": 0.0009513511263026084,
+   "p95": 0.0063,
+   "max": 0.0063
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-037 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando -1000 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.05769666666666668,
+   "sd": 0.2942235140083169,
+   "p95": 0.00631,
+   "max": 1.6155
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-038 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando -1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003996666666666667,
+   "sd": 0.0012471991609708678,
+   "p95": 0.006184999999999998,
+   "max": 0.0085
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-039 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando 0 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0038933333333333333,
+   "sd": 0.001046812348013732,
+   "p95": 0.0059749999999999985,
+   "max": 0.0067
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-040 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando 1 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0037300000000000002,
+   "sd": 0.0010563926908311034,
+   "p95": 0.006014999999999996,
+   "max": 0.0067
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-041 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando 42 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0038199999999999996,
+   "sd": 0.0009600287352021258,
+   "p95": 0.005814999999999996,
+   "max": 0.0067
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-042 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando 2147483648 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.00389,
+   "sd": 0.0010363563493116744,
+   "p95": 0.006084999999999998,
+   "max": 0.0071
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-043 válido: [-1000,-1,0,1,42,2147483648,9007199254740991] buscando 9007199254740991 devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.004280000000000001,
+   "sd": 0.002232425617558407,
+   "p95": 0.006565,
+   "max": 0.0151
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-044 válido: [\"\"] buscando \"\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0037066666666666663,
+   "sd": 0.0010398717869686308,
+   "p95": 0.0056099999999999995,
+   "max": 0.0064
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-045 válido: [\"\"] buscando \"a\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003999999999999999,
+   "sd": 0.0015891876042114443,
+   "p95": 0.0057199999999999985,
+   "max": 0.0109
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-046 válido: [\"\"] buscando \"luis\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003199999999999999,
+   "sd": 0.0010609039736843814,
+   "p95": 0.005155,
+   "max": 0.0072
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-047 válido: [\"\"] buscando \"zzz\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.014976666666666666,
+   "sd": 0.05964912742277837,
+   "p95": 0.023469999999999904,
+   "max": 0.3289
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-048 válido: [\"\"] buscando \"Ñandú\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0030733333333333333,
+   "sd": 0.0010163943483040272,
+   "p95": 0.005565,
+   "max": 0.0057
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-049 válido: [\"\"] buscando \"\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0030666666666666663,
+   "sd": 0.0009393076442650261,
+   "p95": 0.004914999999999996,
+   "max": 0.0061
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-050 válido: [\"\",\"a\"] buscando \"\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003613333333333334,
+   "sd": 0.001327619942846475,
+   "p95": 0.006229999999999998,
+   "max": 0.0084
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-051 válido: [\"\",\"a\"] buscando \"a\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.004659999999999999,
+   "sd": 0.006552577802824547,
+   "p95": 0.007319999999999993,
+   "max": 0.0387
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-052 válido: [\"\",\"a\"] buscando \"luis\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003829999999999999,
+   "sd": 0.002797307819043653,
+   "p95": 0.005739999999999998,
+   "max": 0.0179
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-053 válido: [\"\",\"a\"] buscando \"zzz\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003363333333333333,
+   "sd": 0.0011946672696016543,
+   "p95": 0.005464999999999999,
+   "max": 0.0079
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-054 válido: [\"\",\"a\"] buscando \"Ñandú\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0035433333333333332,
+   "sd": 0.0018376678123387118,
+   "p95": 0.0057199999999999985,
+   "max": 0.0118
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-055 válido: [\"\",\"a\"] buscando \"\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.010553333333333336,
+   "sd": 0.039799070629708264,
+   "p95": 0.005819999999999999,
+   "max": 0.2212
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-056 válido: [\"\",\"a\"] buscando \"a\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0032766666666666677,
+   "sd": 0.0009482045950231355,
+   "p95": 0.005174999999999999,
+   "max": 0.0056
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-057 válido: [\"\",\"a\",\"luis\",\"zzz\",\"Ñandú\"] buscando \"\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.004673333333333334,
+   "sd": 0.004464568043617653,
+   "p95": 0.006069999999999996,
+   "max": 0.0279
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-058 válido: [\"\",\"a\",\"luis\",\"zzz\",\"Ñandú\"] buscando \"a\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003626666666666667,
+   "sd": 0.0010951092949181337,
+   "p95": 0.005884999999999998,
+   "max": 0.007
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-059 válido: [\"\",\"a\",\"luis\",\"zzz\",\"Ñandú\"] buscando \"luis\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003480000000000001,
+   "sd": 0.000904547896217621,
+   "p95": 0.005364999999999999,
+   "max": 0.0056
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-060 válido: [\"\",\"a\",\"luis\",\"zzz\",\"Ñandú\"] buscando \"zzz\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0034500000000000004,
+   "sd": 0.0008516717839556545,
+   "p95": 0.004809999999999999,
+   "max": 0.0064
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-061 válido: [\"\",\"a\",\"luis\",\"zzz\",\"Ñandú\"] buscando \"Ñandú\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0033966666666666663,
+   "sd": 0.0006890690037681444,
+   "p95": 0.0043,
+   "max": 0.0056
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-062 válido: [\"\",\"a\",\"luis\",\"zzz\",\"Ñandú\"] buscando \"\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0034133333333333338,
+   "sd": 0.0007846516175472654,
+   "p95": 0.004764999999999999,
+   "max": 0.0053
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-063 válido: [\"\",\"a\",\"luis\",\"zzz\",\"Ñandú\"] buscando \"a\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003326666666666667,
+   "sd": 0.0007026714213889601,
+   "p95": 0.004374999999999999,
+   "max": 0.0059
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-064 válido: [\"\",\"a\",\"luis\",\"zzz\",\"Ñandú\"] buscando \"luis\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.018720000000000004,
+   "sd": 0.08387953348660825,
+   "p95": 0.006304999999999996,
+   "max": 0.4628
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-065 válido: [\"\",\"a\",\"luis\",\"zzz\",\"Ñandú\"] buscando \"zzz\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0033833333333333324,
+   "sd": 0.0011048742582017114,
+   "p95": 0.005424999999999996,
+   "max": 0.0074
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-066 válido: [\"\",\"a\",\"luis\",\"zzz\",\"Ñandú\"] buscando \"Ñandú\" devuelve number coherente",
+   "tipo": "generada",
+   "cc": 4,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.003593333333333333,
+   "sd": 0.0014638007527249608,
+   "p95": 0.005334999999999995,
+   "max": 0.0102
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-067 inválido: primer parámetro null lanza TypeError",
+   "tipo": "generada",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.08622333333333333,
+   "sd": 0.368700208732705,
+   "p95": 0.06027999999999998,
+   "max": 2.0372
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-068 inválido: primer parámetro undefined lanza TypeError",
+   "tipo": "generada",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.00681,
+   "sd": 0.004649163810614875,
+   "p95": 0.009329999999999998,
+   "max": 0.0302
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-069 inválido: primer parámetro \"hola\" lanza TypeError",
+   "tipo": "generada",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.012456666666666666,
+   "sd": 0.039246407112809294,
+   "p95": 0.010154999999999994,
+   "max": 0.2201
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-070 inválido: primer parámetro 42 lanza TypeError",
+   "tipo": "generada",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.005443333333333334,
+   "sd": 0.0019933827310989922,
+   "p95": 0.007944999999999995,
+   "max": 0.0143
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-071 inválido: primer parámetro {} lanza TypeError",
+   "tipo": "generada",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.03880999999999999,
+   "sd": 0.18520699947672714,
+   "p95": 0.007839999999999998,
+   "max": 1.0194
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-072 inválido: primer parámetro {\"length\":3} lanza TypeError",
+   "tipo": "generada",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.046956666666666654,
+   "sd": 0.22629340686044247,
+   "p95": 0.019014999999999952,
+   "max": 1.2449
+  },
+  {
+   "id": "Pruebas generadas por tipos para busquedaBinaria(Array<number|string>, number|string) → number :: GT-073 inválido: primer parámetro true lanza TypeError",
+   "tipo": "generada",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.005223333333333333,
+   "sd": 0.0022757618403565403,
+   "p95": 0.007549999999999998,
+   "max": 0.0161
+  },
+  {
+   "id": "DEMO pruebas inestables (simuladas) :: estable: suma básica",
+   "tipo": "demo",
+   "cc": 1,
+   "tasaExito": 1,
+   "inestable": false,
+   "media": 0.0036800000000000005,
+   "sd": 0.006686961064329749,
+   "p95": 0.004954999999999999,
+   "max": 0.0387
+  },
+  {
+   "id": "DEMO pruebas inestables (simuladas) :: inestable por estado compartido: falla en cada 5.ª ejecución",
+   "tipo": "demo",
+   "cc": 1,
+   "tasaExito": 0.8,
+   "inestable": true,
+   "media": 0.005546666666666667,
+   "sd": 0.007230573656515702,
+   "p95": 0.01794999999999999,
+   "max": 0.0327
+  },
+  {
+   "id": "DEMO pruebas inestables (simuladas) :: inestable por azar: falla ~20 % de las veces (PRNG con semilla)",
+   "tipo": "demo",
+   "cc": 1,
+   "tasaExito": 0.7333333333333333,
+   "inestable": true,
+   "media": 0.007306666666666667,
+   "sd": 0.014357766931677354,
+   "p95": 0.014834999999999994,
+   "max": 0.0793
+  }
+ ]
+}
